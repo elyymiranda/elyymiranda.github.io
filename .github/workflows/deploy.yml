@@ -44,6 +44,10 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 22
+        env:
+          # Cota própria no OpenAlex (sem ela o IP compartilhado do runner esgota a
+          # cota gratuita e as métricas somem do site). Ausente = build sem chave.
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
 
   deploy:
     needs: build

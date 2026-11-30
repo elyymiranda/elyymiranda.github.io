@@ -22,3 +22,11 @@ test('mostCitedDoi devolve o DOI com mais citações', async () => {
   assert.equal(mostCitedDoi({}), null);
   assert.equal(mostCitedDoi({ 'a': 0 }), null);
 });
+
+test('withApiKey só acrescenta a chave quando ela existe', async () => {
+  const { withApiKey } = await import('../src/lib/openalex.mjs');
+  assert.equal(withApiKey('https://x/a?b=1', ''), 'https://x/a?b=1');
+  assert.equal(withApiKey('https://x/a?b=1', null), 'https://x/a?b=1');
+  assert.equal(withApiKey('https://x/a?b=1', 'k y'), 'https://x/a?b=1&api_key=k%20y');
+  assert.equal(withApiKey('https://x/a', 'k'), 'https://x/a?api_key=k');
+});
