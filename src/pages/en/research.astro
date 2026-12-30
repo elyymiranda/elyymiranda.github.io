@@ -1,29 +1,55 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import figRixs from '../../assets/research/fig-rixs-en.png';
 import figBreitWigner from '../../assets/research/fig-breit-wigner.png';
 import figPesAnion from '../../assets/research/fig-pes-anion.png';
 import figFulveneS1 from '../../assets/research/fig-fulvene-s1.png';
 
 const areas = [
   {
+    title: 'Theoretical X-ray spectroscopy',
+    img: figRixs,
+    caption: 'Schematic of resonant inelastic X-ray scattering (RIXS): the incident photon (ω) excites a core electron, and emission (ω′) takes place while the nuclei move. Illustrative curves.',
+    description: `In my postdoctoral research, I develop a theoretical framework for X-ray
+    spectroscopy experiments at fourth-generation synchrotron light sources, in
+    particular Sirius, in Campinas, Brazil. These sources operate with electron beams of
+    very low emittance and deliver X-rays of high brightness, which benefits techniques
+    limited by photon flux, such as resonant inelastic X-ray scattering (RIXS). RIXS
+    spectra reflect the electronic structure, the nuclear motion and the environment of
+    the molecule at the same time, and their interpretation therefore requires
+    theoretical calculations. I combine multiconfigurational electronic structure
+    methods with spectral simulations to assign the observed features, relate them to
+    the dynamics of core-excited states and support the planning of new measurements.
+    This work is carried out in the group of Prof. Arnaldo Naves de Brito at Unicamp, in
+    direct collaboration with the experimental team.`,
+    questions: [
+      'What do X-ray spectra reveal about the electronic structure and dynamics of molecules?',
+      'How does the environment modify the response of a molecule to X-rays?',
+      'Which measurements at Sirius can test the theoretical predictions?',
+    ],
+    papers: [],
+  },
+  {
     title: 'Quantum scattering theory',
     img: figBreitWigner,
     caption: 'Schematic Breit-Wigner profile of a resonance, with position Er and width Γ. Figure 1.1 of my PhD thesis.',
-    description: `Low-energy electrons are present in many different systems in nature and have a
-    large impact on our lives. That impact comes mostly from their ability to break a
-    molecule. The electron could get temporarily captured, forming a transient negative ion,
-    also called a resonance, which can drive
-    dissociation in a process called Dissociative Electron Attachment (DEA). I use the
-    Schwinger Multichannel Method to characterize these resonances in radiosensitizing
-    molecules, such as chlorobenzenes, pyrimidines and phenolic compounds, extracting
-    elastic cross sections and the energies at which each anion state forms. Much of this
-    work is done together with experimental groups that measure electron transmission and
-    mass spectra, so theory and experiment can be compared directly.`,
+    description: `I investigate the scattering of low-energy electrons by molecules, with emphasis on
+    resonances, the transient anion states formed when the incident electron is
+    temporarily captured. These states can lead to bond breaking through dissociative
+    electron attachment (DEA), a process relevant to radiation damage to biomolecules,
+    the action of radiosensitizers, and the chemistry of plasmas and the interstellar
+    medium. I employ the Schwinger Multichannel Method to calculate elastic cross
+    sections and to determine the energies, widths and orbital character of the
+    resonances in phenolic compounds, chlorobenzenes, chlorobenzonitriles and
+    pyrimidines. Part of this work is carried out in collaboration with experimental
+    groups that identify the anionic DEA fragments by mass spectrometry, which makes it
+    possible to associate the observed dissociation channels with the calculated anion
+    states.`,
     questions: [
-      'Why do some molecules break apart after capturing a slow electron, while others just let it go?',
-      'How does radiation damage to biomolecules begin at the molecular scale?',
-      'Can calculations point to good radiosensitizer candidates before the experiments?',
+      'Why do some molecules dissociate after capturing a low-energy electron while others do not?',
+      'Which anion states take part in radiation damage to biomolecules?',
+      'How can calculations guide the search for new radiosensitizers?',
     ],
     papers: [
       { label: 'ChemPhysChem (2026)', url: 'https://doi.org/10.1002/cphc.70406' },
@@ -34,41 +60,53 @@ const areas = [
   {
     title: 'Nonadiabatic dynamics',
     img: figPesAnion,
-    caption: 'Anion potential energy curves along a dissociative coordinate, from a purely repulsive σ* state to coexisting π* and σ* states. Figure 1.2 of my PhD thesis.',
-    description: `After capturing an electron or absorbing light, a molecule is left with excess
-    energy, and what it does next decides everything: it can fall apart, rearrange, or
-    hand the energy back. I run Surface Hopping simulations to follow that story in real
-    time, from the first femtoseconds of a DEA event or a photoexcitation to the final
-    products, mapping the potential energy surfaces, nonadiabatic couplings and conical
-    intersections that steer it.`,
+    caption: 'Potential energy curves of the neutral molecule (S0, dashed) and of the π* and σ* anion states along a reaction coordinate. Figure 1.2 of my PhD thesis.',
+    description: `I investigate the nonadiabatic dynamics of molecules after light absorption or
+    electron capture, a regime in which nuclear motion couples different electronic
+    states and the Born-Oppenheimer approximation is no longer valid. These couplings
+    determine the competition between dissociation, structural rearrangement and
+    relaxation to lower-energy states. I employ Surface Hopping simulations, in which
+    each trajectory evolves classically on one potential energy surface, with the
+    electronic structure calculated quantum mechanically at each time step, and can hop
+    to another surface according to a stochastic algorithm. I assess how the choice of
+    electronic structure method affects the predicted dynamics, and I developed the
+    interface between the Newton-X and OpenMolcas programs, which allows these
+    simulations to be performed with multiconfigurational methods. The aim is to
+    describe, on the femtosecond timescale, the mechanisms that lead from the initial
+    excitation to the final products.`,
     questions: [
-      'What does a molecule do in the first femtoseconds after capturing an electron or absorbing light?',
-      'Can we simulate the whole story, from electron capture to fragmentation?',
-      'When do cheaper simulation methods tell the wrong story?',
+      'Which mechanisms operate in the first femtoseconds after light absorption or electron capture?',
+      'How can the complete dynamics be simulated, from electron capture to fragmentation?',
+      'Under which conditions do lower-cost methods describe the dynamics correctly?',
     ],
     papers: [
       { label: 'PCCP (2026)', url: 'https://doi.org/10.1039/D6CP01391K' },
-      { label: 'JCTC (2025)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
+      { label: 'JCTC (2026)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
     ],
   },
   {
     title: 'Multireference quantum chemistry',
     img: figFulveneS1,
-    caption: 'Time evolution of the S1 population of fulvene across electronic-structure methods. Adapted from de Miranda et al., JCTC (2025); Figure 6.3 of the thesis.',
-    description: `None of this works if the electronic structure underneath is wrong. Transient
-    anions and excited states usually cannot be described by a single electronic
-    configuration: several arrangements of the electrons compete, and forcing just one of
-    them into the calculation gives the wrong physics. I work with active space methods
-    (CASSCF/RASSCF) and dynamic correlation on top of them (CASPT2, RASPT2, NEVPT2) to
-    treat resonances and other strongly correlated problems, which is what makes the
-    scattering and dynamics above trustworthy.`,
+    caption: 'Time evolution of the S1 population of fulvene with different electronic structure methods and treatments of the nonadiabatic couplings. Adapted from de Miranda et al., JCTC (2026); Figure 6.3 of the thesis.',
+    description: `I employ multireference methods to describe systems whose electronic structure is
+    not well represented by a single configuration, such as many transient anions,
+    excited states and dissociating molecules. These cases require a balanced treatment
+    of static correlation, associated with the near degeneracy of configurations, and
+    dynamic correlation. I use active space methods (CASSCF and RASSCF) as a starting
+    point and include dynamic correlation through perturbation theory (CASPT2 and
+    RASPT2). These calculations provide the energies, potential energy surfaces and
+    couplings that support the other research lines, from electron scattering to X-ray
+    spectroscopy. A central part of this work is to assess the choice of active space
+    and basis set, on which the reliability and the computational cost of the results
+    depend.`,
     questions: [
-      'Why is a single electronic configuration not enough to describe these states?',
-      'How much electron correlation does it take to get a transient anion right?',
-      'How do we keep these calculations affordable without losing the physics?',
+      'In which cases is a single electronic configuration insufficient?',
+      'How much electron correlation is needed to describe a transient anion?',
+      'How can the cost of these calculations be reduced without compromising accuracy?',
     ],
     papers: [
-      { label: 'JCTC (2025)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
+      { label: 'JPCA (2026)', url: 'https://doi.org/10.1021/acs.jpca.6c00754' },
+      { label: 'JCTC (2026)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
     ],
   },
 ];
@@ -93,14 +131,16 @@ const areas = [
             {area.questions.map((q) => <li>{q}</li>)}
           </ul>
         </div>
-        <div class="card">
-          <p class="profile-label">Related papers</p>
-          <ul class="profile-links">
-            {area.papers.map((p) => (
-              <li><a href={p.url}>{p.label}</a></li>
-            ))}
-          </ul>
-        </div>
+        {area.papers.length > 0 && (
+          <div class="card">
+            <p class="profile-label">Related papers</p>
+            <ul class="profile-links">
+              {area.papers.map((p) => (
+                <li><a href={p.url}>{p.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   ))}

@@ -1,30 +1,55 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import figRixs from '../../assets/research/fig-rixs-pt.png';
 import figBreitWigner from '../../assets/research/fig-breit-wigner.png';
 import figPesAnion from '../../assets/research/fig-pes-anion.png';
 import figFulveneS1 from '../../assets/research/fig-fulvene-s1.png';
 
 const areas = [
   {
+    title: 'Espectroscopia teórica de raios X',
+    img: figRixs,
+    caption: 'Esquema do espalhamento inelástico ressonante de raios X (RIXS): o fóton incidente (ω) excita um elétron de camada interna, e a emissão (ω′) ocorre enquanto os núcleos se movem. Curvas ilustrativas.',
+    description: `No pós-doutorado, desenvolvo um aparato teórico para experimentos de espectroscopia
+    de raios X em fontes de luz síncrotron de quarta geração, em especial o Sirius, em
+    Campinas. Essas fontes operam com feixes de elétrons de emitância muito baixa e
+    produzem raios X de alto brilho, o que beneficia técnicas limitadas pelo fluxo de
+    fótons, como o espalhamento inelástico ressonante de raios X (RIXS). Os espectros de
+    RIXS refletem, ao mesmo tempo, a estrutura eletrônica, o movimento dos núcleos e o
+    ambiente da molécula, e por isso sua interpretação requer cálculos teóricos. Combino
+    métodos multiconfiguracionais de estrutura eletrônica com a simulação de espectros
+    para atribuir as estruturas observadas, relacioná-las à dinâmica dos estados
+    excitados de camada interna e apoiar o planejamento de novas medidas. O trabalho é
+    desenvolvido no grupo do Prof. Arnaldo Naves de Brito, na Unicamp, em colaboração
+    direta com a equipe experimental.`,
+    questions: [
+      'O que os espectros de raios X revelam sobre a estrutura eletrônica e a dinâmica das moléculas?',
+      'Como o ambiente modifica a resposta de uma molécula aos raios X?',
+      'Que medidas no Sirius podem testar as previsões teóricas?',
+    ],
+    papers: [],
+  },
+  {
     title: 'Teoria de espalhamento quântico',
     img: figBreitWigner,
     caption: 'Perfil Breit-Wigner esquemático de uma ressonância, com posição Er e largura Γ. Figura 1.1 da minha tese de doutorado.',
-    description: `Elétrons de baixa energia estão presentes em diferentes sistemas na natureza e têm
-    um impacto grande na nossa vida. Esse impacto recai principalmente na sua capacidade
-    de quebrar uma molécula. O elétron pode ser capturado temporariamente, formando um íon
-    negativo transiente, também chamado de ressonância,
-    que pode comandar a dissociação num processo chamado captura eletrônica dissociativa
-    (DEA). Uso o Método Multicanal de Schwinger para caracterizar essas ressonâncias em
-    moléculas radiossensibilizadoras, como clorobenzenos, pirimidinas e compostos
-    fenólicos, extraindo seções de choque elásticas e as energias em que cada estado
-    aniônico se forma. Boa parte desse trabalho é feita com grupos experimentais que
-    medem transmissão eletrônica e espectros de massa, o que permite comparar teoria e
-    experimento diretamente.`,
+    description: `Investigo o espalhamento de elétrons de baixa energia por moléculas, com ênfase nas
+    ressonâncias, estados aniônicos transientes formados pela captura temporária do
+    elétron incidente. Esses estados podem levar à quebra de ligações químicas por
+    captura eletrônica dissociativa (DEA), processo relevante para os danos causados
+    pela radiação em biomoléculas, a ação de radiossensibilizadores e a química de
+    plasmas e do meio interestelar. Emprego o Método Multicanal de Schwinger para
+    calcular seções de choque elásticas e determinar as energias, as larguras e o
+    caráter orbital das ressonâncias em compostos fenólicos, clorobenzenos,
+    clorobenzonitrilas e pirimidinas. Parte do trabalho é feita em colaboração com
+    grupos experimentais que identificam os fragmentos aniônicos da DEA por
+    espectrometria de massas, o que permite associar a dissociação observada aos estados
+    aniônicos calculados.`,
     questions: [
-      'Por que algumas moléculas se quebram depois de capturar um elétron lento, enquanto outras simplesmente o devolvem?',
-      'Como o dano de radiação a biomoléculas começa na escala molecular?',
-      'Cálculos conseguem apontar bons candidatos a radiossensibilizador antes dos experimentos?',
+      'Por que algumas moléculas se dissociam após a captura de um elétron de baixa energia e outras não?',
+      'Que estados aniônicos participam dos danos causados pela radiação em biomoléculas?',
+      'Como os cálculos podem orientar a busca por novos radiossensibilizadores?',
     ],
     papers: [
       { label: 'ChemPhysChem (2026)', url: 'https://doi.org/10.1002/cphc.70406' },
@@ -35,41 +60,52 @@ const areas = [
   {
     title: 'Dinâmica não-adiabática',
     img: figPesAnion,
-    caption: 'Curvas de energia potencial do ânion ao longo de uma coordenada dissociativa, de um estado σ* puramente repulsivo à coexistência de estados π* e σ*. Figura 1.2 da minha tese de doutorado.',
-    description: `Depois de capturar um elétron ou absorver luz, a molécula fica com excesso de
-    energia, e o que ela faz em seguida decide tudo: pode se fragmentar, se rearranjar ou
-    devolver a energia. Rodo simulações de Surface Hopping para acompanhar essa história
-    em tempo real, dos primeiros femtossegundos de um processo de DEA ou de uma
-    fotoexcitação até os produtos finais, mapeando as superfícies de energia potencial,
-    os acoplamentos não-adiabáticos e as interseções cônicas que a conduzem.`,
+    caption: 'Curvas de energia potencial da molécula neutra (S0, tracejada) e dos estados aniônicos π* e σ* ao longo de uma coordenada de reação. Figura 1.2 da minha tese de doutorado.',
+    description: `Investigo a dinâmica não-adiabática de moléculas após a absorção de luz ou a captura
+    de um elétron, regime em que o movimento dos núcleos acopla diferentes estados
+    eletrônicos e a aproximação de Born-Oppenheimer deixa de ser válida. Esses
+    acoplamentos determinam a competição entre a dissociação, o rearranjo estrutural e a
+    relaxação para estados de menor energia. Emprego simulações de Surface Hopping, nas
+    quais cada trajetória evolui classicamente sobre uma superfície de energia
+    potencial, com a estrutura eletrônica calculada quanticamente a cada passo de tempo,
+    e pode saltar para outra superfície segundo um algoritmo estocástico. Avalio como a
+    escolha do método de estrutura eletrônica afeta a dinâmica prevista e desenvolvi a
+    interface entre os programas Newton-X e OpenMolcas, que permite realizar essas
+    simulações com métodos multiconfiguracionais. O objetivo é descrever, na escala de
+    femtossegundos, os mecanismos que levam da excitação inicial aos produtos finais.`,
     questions: [
-      'O que uma molécula faz nos primeiros femtossegundos depois de capturar um elétron ou absorver luz?',
-      'Dá para simular a história inteira, da captura do elétron à fragmentação?',
-      'Quando os métodos mais baratos de simulação contam a história errada?',
+      'Que mecanismos atuam nos primeiros femtossegundos após a absorção de luz ou a captura de um elétron?',
+      'Como simular a dinâmica completa, da captura do elétron à fragmentação?',
+      'Em que condições métodos de menor custo descrevem corretamente a dinâmica?',
     ],
     papers: [
       { label: 'PCCP (2026)', url: 'https://doi.org/10.1039/D6CP01391K' },
-      { label: 'JCTC (2025)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
+      { label: 'JCTC (2026)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
     ],
   },
   {
     title: 'Química quântica multirreferência',
     img: figFulveneS1,
-    caption: 'Evolução temporal da população S1 do fulveno em diferentes métodos de estrutura eletrônica. Adaptada de de Miranda et al., JCTC (2025); Figura 6.3 da tese.',
-    description: `Nada disso funciona se a estrutura eletrônica por baixo estiver errada. Ânions
-    transientes e estados excitados em geral não cabem numa única configuração
-    eletrônica: vários arranjos dos elétrons competem entre si, e forçar um só deles no
-    cálculo produz a física errada. Trabalho com métodos de espaço ativo (CASSCF/RASSCF)
-    e correlação dinâmica por cima deles (CASPT2, RASPT2, NEVPT2) para tratar
-    ressonâncias e outros problemas fortemente correlacionados, e é isso que torna
-    confiáveis o espalhamento e a dinâmica das seções acima.`,
+    caption: 'Evolução temporal da população S1 do fulveno com diferentes métodos de estrutura eletrônica e tratamentos dos acoplamentos não-adiabáticos. Adaptada de de Miranda et al., JCTC (2026); Figura 6.3 da tese.',
+    description: `Emprego métodos multirreferência para descrever sistemas cuja estrutura eletrônica
+    não é bem representada por uma única configuração, como muitos ânions transientes,
+    estados excitados e moléculas em processo de dissociação. Esses casos exigem um
+    tratamento equilibrado da correlação estática, associada à quase degenerescência
+    entre configurações, e da correlação dinâmica. Utilizo métodos de espaço ativo
+    (CASSCF e RASSCF) como ponto de partida e incluo a correlação dinâmica por teoria de
+    perturbação (CASPT2 e RASPT2). Esses cálculos fornecem as energias, as superfícies
+    de energia potencial e os acoplamentos que sustentam as demais linhas de pesquisa,
+    do espalhamento de elétrons à espectroscopia de raios X. Uma parte central do
+    trabalho é avaliar a escolha do espaço ativo e do conjunto de base, da qual dependem
+    a confiabilidade e o custo computacional dos resultados.`,
     questions: [
-      'Por que uma única configuração eletrônica não basta para descrever esses estados?',
-      'Quanta correlação eletrônica é preciso para descrever corretamente um ânion transiente?',
-      'Como manter esses cálculos viáveis sem perder a física?',
+      'Em que casos uma única configuração eletrônica é insuficiente?',
+      'Quanta correlação eletrônica é necessária para descrever um ânion transiente?',
+      'Como reduzir o custo desses cálculos sem comprometer a precisão?',
     ],
     papers: [
-      { label: 'JCTC (2025)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
+      { label: 'JPCA (2026)', url: 'https://doi.org/10.1021/acs.jpca.6c00754' },
+      { label: 'JCTC (2026)', url: 'https://doi.org/10.1021/acs.jctc.5c01529' },
     ],
   },
 ];
@@ -94,14 +130,16 @@ const areas = [
             {area.questions.map((q) => <li>{q}</li>)}
           </ul>
         </div>
-        <div class="card">
-          <p class="profile-label">Papers relacionados</p>
-          <ul class="profile-links">
-            {area.papers.map((p) => (
-              <li><a href={p.url}>{p.label}</a></li>
-            ))}
-          </ul>
-        </div>
+        {area.papers.length > 0 && (
+          <div class="card">
+            <p class="profile-label">Papers relacionados</p>
+            <ul class="profile-links">
+              {area.papers.map((p) => (
+                <li><a href={p.url}>{p.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   ))}
